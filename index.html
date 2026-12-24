@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facial emotion recognition</title>
+<meta name="claude:search" content="A view-only dashboard for a facial emotion recognition project. Shows how four deep learning models compare, a confusion matrix, a slider for the confidence cut-off, a person-against-model score and what the results mean. Yellow and dark purple, with drawn faces.">
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light; }
+@font-face { font-family: Figtree; src: url(data:font/woff2;base64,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) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --ink: #2e1437; --yellow: #ffc21f; --bar: #b98bc9; --track: #ecdff1; --pale: #f8f3fa; --muted: #6a5670; --line: #dfc8e7; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.5 Figtree, system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 40px; line-height: 1.08; font-weight: 800; text-wrap: balance; }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 700; }
+a { color: var(--ink); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--bar); outline-offset: 2px; }
+.muted { color: var(--muted); }
+h2 + .muted { margin-top: 6px; }
+.num { font-variant-numeric: tabular-nums; }
+
+header { background: var(--ink); color: #fff; padding: 0 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; min-height: 59px; }
+.brand { font-weight: 800; font-size: 18px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1; }
+nav a { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 22px; }
+nav a[aria-current] { color: var(--ink); background: var(--yellow); font-weight: 700; }
+.aside { font-size: 14px; color: #e6d3ec; }
+
+.split { display: flex; flex-wrap: wrap; }
+.yellow { background: var(--yellow); padding: 40px; }
+.split > .yellow { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.split > .white { flex: 1.35 1 480px; min-width: 0; padding: 40px; }
+.lead { font-size: 18px; margin-top: 16px; max-width: 40ch; }
+.faces { display: flex; gap: 20px; }
+.scores { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-end; font-weight: 600; }
+.big { font-size: 80px; line-height: .95; font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; }
+.mid { font-size: 32px; line-height: 1; font-weight: 800; margin-bottom: 8px; }
+.band { padding: 40px; }
+.pale { background: var(--pale); }
+.columns { display: flex; flex-wrap: wrap; gap: 48px; padding: 40px; }
+.columns > * { flex: 1 1 400px; min-width: 0; }
+.empty { padding: 80px 40px; }
+.empty p { font-size: 18px; margin-top: 16px; max-width: 60ch; }
+
+table { width: 100%; border-collapse: collapse; }
+.scroll { overflow-x: auto; }
+.matrix { min-width: 440px; margin-top: 20px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.matrix th { padding: 8px; font-weight: 600; color: var(--muted); }
+.matrix th:first-child { text-align: left; }
+.matrix tbody th { font-weight: 700; color: var(--ink); }
+.matrix td { height: 80px; text-align: center; font-size: 26px; font-weight: 700; border: 1px solid #fff; }
+.list { margin-top: 16px; }
+.list th, .list td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+.list thead th { font-size: 14px; font-weight: 600; color: var(--muted); padding: 8px 12px; border-bottom: 2px solid var(--ink); }
+.list th:first-child { padding-left: 0; }
+.list tbody th { font-weight: 500; }
+.list td:last-child { font-weight: 700; }
+.emotion-scores { font-size: 17px; min-width: 620px; }
+.emotion-scores thead th:nth-child(1), .emotion-scores thead th:nth-child(3) { width: 28%; }
+.emotion-scores thead th:nth-child(2) { width: 24%; }
+.emotion-scores tbody th { font-weight: 700; }
+.emotion-scores th:last-child, .emotion-scores td:last-child { text-align: right; padding-right: 0; }
+.flag { background: var(--yellow); border-radius: 14px; padding: 4px 12px; }
+
+.models { display: flex; flex-direction: column; gap: 8px; margin: 24px 0 16px; }
+.models button { text-align: left; border: 0; border-radius: 10px; padding: 10px 12px; background: none; }
+.models button[aria-pressed=true] { background: #fff1c4; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.row b { font-weight: 700; }
+.track { display: block; height: 12px; margin-top: 6px; background: var(--track); border-radius: 0 4px 4px 0; }
+.fill { display: block; height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; }
+.fill.top { background: var(--ink); }
+.note { margin: 0 12px; min-height: 72px; }
+.chart { width: 100%; height: auto; display: block; margin-top: 16px; font: 14px Figtree, system-ui, sans-serif; }
+
+.stage { align-items: center; justify-content: flex-start !important; }
+.portrait { width: 100%; max-width: 380px; aspect-ratio: 1; display: block; }
+img.portrait { object-fit: cover; border: 14px solid var(--ink); border-radius: 40px; background: #fff; }
+.picker { width: 100%; }
+.picker > .row { margin-bottom: 10px; align-items: center; }
+.picker label { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+.picker input { width: 18px; height: 18px; accent-color: var(--ink); }
+.thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.thumbs > * { padding: 6px; border: 3px solid transparent; background: #ffe08a; border-radius: 14px; }
+.thumbs [aria-pressed=true] { border-color: var(--ink); }
+.thumbs img, .thumbs svg { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 6px; object-fit: cover; }
+.answer { display: flex; flex-direction: column; gap: 32px; }
+.answer h1 { font-size: 64px; line-height: 1; letter-spacing: -.02em; }
+.answer .why { margin-top: 12px; font-size: 18px; max-width: 52ch; min-height: 54px; }
+.sure { display: flex; flex-direction: column; gap: 16px; }
+.sure h2, .upload label { font-size: 20px; line-height: 1.2; font-weight: 700; }
+.sure > div { display: grid; grid-template-columns: 116px minmax(0, 1fr) 56px; gap: 12px; align-items: center; font-weight: 600; }
+.sure .track { height: 24px; margin: 0; background: #f3eaf6; }
+.sure b { text-align: right; }
+.upload { background: var(--pale); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.upload input { font: inherit; min-height: 44px; max-width: 100%; }
+
+.hero { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; }
+.hero h1 { flex: 1 1 420px; min-width: 0; }
+.hero .totals { display: flex; flex-wrap: wrap; gap: 20px 48px; font-weight: 600; }
+.totals .mid { font-size: 40px; margin-bottom: 6px; }
+.folders { display: flex; flex-direction: column; gap: 20px; }
+.folders .head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+.tabs { display: flex; gap: 4px; background: #f3eaf6; border-radius: 24px; padding: 4px; }
+.tabs button { font-weight: 600; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: none; }
+.tabs [aria-pressed=true] { background: var(--ink); color: #fff; }
+.count { display: grid; grid-template-columns: 56px 80px minmax(0, 1fr) 60px; gap: 12px; align-items: center; font-weight: 600; }
+.count .fill { height: 24px; }
+.count b { text-align: right; }
+.checks details, .checks p { margin-top: 16px; }
+.checks summary { cursor: pointer; font-weight: 600; }
+.checks ul { padding-left: 20px; overflow-wrap: anywhere; }
+.closing { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+.closing h2 { flex: 1 1 320px; font-size: 28px; line-height: 1.15; font-weight: 800; text-wrap: balance; }
+.closing p, .closing > div { flex: 1.35 1 400px; }
+.closing p { font-size: 18px; max-width: 62ch; }
+
+.review { max-width: 560px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+.review img { width: 288px; height: 288px; object-fit: contain; border: 12px solid var(--ink); border-radius: 32px; margin: 24px 0; }
+.review .choices { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
+.review button { border: 2px solid var(--ink); background: #fff; border-radius: 26px; min-height: 52px; padding: 0 24px; font-weight: 700; }
+.review button.main { background: var(--yellow); }
+
+.cut-head { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; }
+.cut-head > div { flex: 1 1 320px; }
+.cut-head > .cut { flex: 0 1 400px; }
+.cut label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 18px; }
+.cut output { font-size: 32px; line-height: 1; font-weight: 800; }
+.cut input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.cutoffs { min-width: 680px; table-layout: fixed; }
+.cutoffs tbody th { font-weight: 700; }
+.cutoffs td:last-child { font-weight: 500; }
+.cutoffs thead th:nth-child(2) { width: 34%; }
+.cutoffs tbody tr:last-child > * { border-bottom: 0; }
+.meter { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
+.meter .track { margin: 0; }
+#cut-note, .reason { margin-top: 16px; }
+#tab-meaning .lead { max-width: 60ch; }
+.reason { font-size: 18px; max-width: 56ch; }
+.bands { min-width: 400px; }
+.points { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+.points h2 { flex: 1 1 220px; font-size: 28px; font-weight: 800; }
+.points dl { flex: 4 1 480px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 48px; }
+.points dt { font-size: 18px; font-weight: 700; }
+.points dd { margin: 6px 0 0; max-width: 52ch; }
+
+.review .rules { margin: 24px 0; text-align: left; font-size: 18px; display: flex; flex-direction: column; gap: 12px; }
+.duel { display: grid; grid-template-columns: 88px minmax(0, 1fr) 76px; gap: 12px; align-items: center; font-weight: 600; margin-top: 16px; }
+.duel .track { height: 24px; margin: 0; }
+.duel b { text-align: right; }
+.quarters { display: flex; flex-wrap: wrap; gap: 20px 64px; margin: 24px 0; font-weight: 600; }
+#faces summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+.misses { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 24px; margin-top: 20px; }
+.misses figure { margin: 0; }
+.misses img { width: 100%; border-radius: 14px; display: block; margin-bottom: 8px; }
+
+.icon { flex: none; vertical-align: -.15em; }
+.who { display: flex; align-items: center; gap: 10px; }
+.who svg { flex: none; }
+.point { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; align-content: start; }
+.badge { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
+.emotion-scores th, .emotion-scores td, .cutoffs tbody th, .cutoffs tbody td { padding-top: 10px; padding-bottom: 10px; }
+.matrix .who { white-space: nowrap; }
+
+@media (max-width: 600px) {
+  header { padding: 12px 20px; }
+  nav a { padding: 10px 12px; }
+  .yellow, .band, .columns, .split > .white { padding: 32px 20px; }
+  h1 { font-size: 34px; }
+  .matrix, .emotion-scores, .cutoffs, .bands { min-width: 0; }
+  .matrix th { padding: 6px 2px; font-size: 13px; }
+  .matrix .who { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .matrix td { height: 68px; font-size: 22px; }
+  .list { font-size: 15px; }
+  .list th, .list td { padding-left: 6px; padding-right: 6px; }
+  .list thead th { font-size: 13px; vertical-align: bottom; }
+  .emotion-scores .who, .cutoffs .who { gap: 6px; }
+  .emotion-scores .who svg, .cutoffs .who svg { width: 24px; height: 24px; }
+  .cutoffs thead th:nth-child(1) { width: 31%; }
+  .cutoffs thead th:nth-child(2) { width: 20%; }
+  .cutoffs .meter { display: block; }
+  .cutoffs .track { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Facial emotion recognition</div>
+  <nav aria-label="Dashboard">
+    <a href="#results">Results</a>
+    <a href="#models">Model choice</a>
+    <a href="#meaning">What it means</a>
+  </nav>
+  <div class="aside">Portfolio project, view only</div>
+</header>
+<main id="tab-results" hidden></main>
+<main id="tab-models" hidden></main>
+<main id="tab-meaning" hidden></main>
+<script>
+const SNAPSHOT = {"results": {"classes": ["happy", "sad", "surprise", "neutral"], "confidence": {"bands": [{"confidence": 0.3650986832469257, "from": 0, "images": 67, "right": 25, "to": 40}, {"confidence": 0.46303996395680214, "from": 40, "images": 310, "right": 157, "to": 50}, {"confidence": 0.5493291673651957, "from": 50, "images": 573, "right": 309, "to": 60}, {"confidence": 0.6489080264579558, "from": 60, "images": 637, "right": 409, "to": 70}, {"confidence": 0.7525746177113245, "from": 70, "images": 630, "right": 468, "to": 80}, {"confidence": 0.8549691773589375, "from": 80, "images": 824, "right": 701, "to": 90}, {"confidence": 0.9600361692757646, "from": 90, "images": 1936, "right": 1855, "to": 100}], "by_emotion": {"happy": {"answered": [1689, 1689, 1689, 1689, 1689, 1689, 1689, 1688, 1688, 1688, 1687, 1686, 1684, 1681, 1681, 1679, 1676, 1674, 1674, 1671, 1669, 1665, 1659, 1655, 1647, 1640, 1630, 1620, 1609, 1599, 1591, 1587, 1582, 1574, 1563, 1554, 1538, 1527, 1516, 1508, 1495, 1487, 1476, 1459, 1450, 1446, 1438, 1431, 1420, 1410, 1403, 1384, 1374, 1355, 1342, 1322, 1307, 1291, 1270, 1251, 1223, 1192, 1150, 1112, 1071, 1031, 978, 916, 846, 745, 640], "leaned": 1689, "right": [1541, 1541, 1541, 1541, 1541, 1541, 1541, 1540, 1540, 1540, 1539, 1538, 1538, 1537, 1537, 1537, 1537, 1535, 1535, 1533, 1531, 1527, 1523, 1519, 1513, 1509, 1504, 1498, 1490, 1483, 1479, 1476, 1473, 1465, 1460, 1453, 1441, 1434, 1423, 1418, 1409, 1403, 1392, 1380, 1373, 1369, 1364, 1358, 1349, 1340, 1333, 1318, 1310, 1294, 1285, 1267, 1254, 1239, 1222, 1205, 1181, 1153, 1117, 1083, 1045, 1009, 960, 899, 832, 738, 635]}, "neutral": {"answered": [1341, 1341, 1341, 1341, 1341, 1340, 1340, 1340, 1340, 1337, 1336, 1336, 1332, 1326, 1324, 1319, 1314, 1310, 1303, 1294, 1280, 1267, 1250, 1232, 1212, 1190, 1162, 1135, 1116, 1093, 1072, 1048, 1018, 1001, 982, 959, 933, 913, 890, 873, 837, 810, 787, 762, 724, 698, 677, 645, 627, 601, 575, 542, 518, 492, 473, 439, 416, 390, 366, 341, 311, 280, 255, 227, 204, 170, 154, 127, 102, 81, 59], "leaned": 1341, "right": [894, 894, 894, 894, 894, 894, 894, 894, 894, 893, 893, 893, 891, 891, 891, 889, 889, 887, 883, 879, 872, 867, 859, 853, 845, 832, 822, 811, 805, 792, 781, 768, 746, 734, 727, 716, 698, 679, 664, 658, 639, 626, 611, 593, 575, 559, 544, 522, 513, 494, 475, 452, 432, 413, 397, 374, 356, 339, 319, 299, 276, 249, 228, 204, 183, 153, 139, 114, 93, 75, 56]}, "sad": {"answered": [1053, 1053, 1053, 1053, 1053, 1053, 1053, 1052, 1052, 1051, 1051, 1050, 1049, 1046, 1040, 1034, 1030, 1026, 1022, 1009, 996, 987, 975, 962, 945, 919, 899, 882, 865, 845, 823, 799, 776, 756, 733, 712, 691, 663, 636, 614, 594, 567, 547, 528, 512, 500, 488, 468, 442, 425, 401, 384, 369, 350, 328, 311, 287, 273, 258, 245, 226, 205, 189, 176, 154, 135, 113, 97, 75, 56, 43], "leaned": 1053, "right": [771, 771, 771, 771, 771, 771, 771, 771, 771, 771, 771, 770, 770, 769, 765, 761, 759, 758, 756, 750, 743, 739, 731, 721, 714, 699, 689, 679, 668, 656, 645, 630, 617, 604, 590, 577, 562, 544, 528, 510, 497, 480, 467, 452, 441, 433, 424, 409, 388, 377, 359, 346, 332, 315, 297, 285, 267, 254, 240, 228, 211, 191, 176, 163, 144, 126, 107, 93, 71, 53, 40]}, "surprise": {"answered": [894, 894, 894, 893, 892, 892, 892, 892, 891, 889, 887, 881, 881, 880, 879, 878, 875, 872, 871, 868, 868, 865, 863, 858, 854, 851, 846, 842, 836, 830, 825, 818, 814, 808, 806, 802, 792, 788, 781, 779, 778, 773, 769, 759, 752, 746, 743, 735, 727, 721, 718, 710, 706, 703, 696, 688, 684, 680, 669, 660, 653, 644, 638, 624, 614, 600, 586, 577, 574, 559, 541], "leaned": 894, "right": [718, 718, 718, 717, 717, 717, 717, 717, 717, 716, 715, 713, 713, 713, 713, 712, 712, 711, 711, 711, 711, 709, 708, 705, 704, 702, 702, 701, 698, 697, 695, 690, 690, 689, 688, 687, 682, 681, 679, 678, 677, 675, 673, 667, 665, 663, 660, 656, 653, 649, 649, 644, 641, 638, 633, 630, 626, 624, 618, 610, 605, 599, 596, 585, 578, 567, 554, 548, 546, 533, 520]}}, "cutoffs": [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95], "images": 4977}, "confidence_notes": {"cutoff_text": "To be right 85% of the time, sad would need a 67% cut-off and neutral 80%. The model would then answer only 52% of its sad calls and 33% of its neutral calls. One 60% cut-off is simpler to explain and still answers most pictures.", "needed": {"happy": 25, "neutral": 80, "sad": 67, "surprise": 58}, "text": "On average, the score is 0.8 points away from how often the model was right.", "title": "The confidence scores can be trusted"}, "cutoff": 60, "headline": {"faces": ["sad", "neutral"], "text": "10 of the 20 wrong answers swap one for the other.", "title": "Sad and neutral faces cause half of the mistakes"}, "models": {"deeper_cnn": {"best_epoch": 37, "curve_headline": "Best score came at epoch 37 of 40", "history": [{"epoch": 1, "train_acc": 0.31490185236383744, "val_acc": 0.2847096621990204, "val_f1": 0.25896189684148563}, {"epoch": 2, "train_acc": 0.3754492673486315, "val_acc": 0.426763117313385, "val_f1": 0.43113541001181227}, {"epoch": 3, "train_acc": 0.47546309095935857, "val_acc": 0.5495278239250183, "val_f1": 0.5549359807698422}, {"epoch": 4, "train_acc": 0.5685651092065247, "val_acc": 0.6684749722480774, "val_f1": 0.6457038636796542}, {"epoch": 5, "train_acc": 0.6060962123306608, "val_acc": 0.6929877400398254, "val_f1": 0.6723512557025444}, {"epoch": 6, "train_acc": 0.6327757810340061, "val_acc": 0.7018284201622009, "val_f1": 0.703360098784151}, {"epoch": 7, "train_acc": 0.6521288360519768, "val_acc": 0.7138838768005371, "val_f1": 0.7122537099724235}, {"epoch": 8, "train_acc": 0.6587641692009953, "val_acc": 0.7080570459365845, "val_f1": 0.6995015729600531}, {"epoch": 9, "train_acc": 0.6779098700580591, "val_acc": 0.7345790863037109, "val_f1": 0.7266778127908353}, {"epoch": 10, "train_acc": 0.6895217030688415, "val_acc": 0.7144866585731506, "val_f1": 0.6955750230923152}, {"epoch": 11, "train_acc": 0.6886922864252143, "val_acc": 0.7462326884269714, "val_f1": 0.7338291036060083}, {"epoch": 12, "train_acc": 0.7013408902405308, "val_acc": 0.7383966445922852, "val_f1": 0.7331523778078086}, {"epoch": 13, "train_acc": 0.6895908211224772, "val_acc": 0.7412095665931702, "val_f1": 0.7378610313445938}, {"epoch": 14, "train_acc": 0.7038291401714127, "val_acc": 0.7528631687164307, "val_f1": 0.7487556825030852}, {"epoch": 15, "train_acc": 0.711224771910423, "val_acc": 0.74964839220047, "val_f1": 0.7397927402677367}, {"epoch": 16, "train_acc": 0.7187586397567044, "val_acc": 0.7570825815200806, "val_f1": 0.7443344688033511}, {"epoch": 17, "train_acc": 0.723804257672104, "val_acc": 0.7289531826972961, "val_f1": 0.7203595188613905}, {"epoch": 18, "train_acc": 0.7423278960464473, "val_acc": 0.7631102800369263, "val_f1": 0.7565299481712318}, {"epoch": 19, "train_acc": 0.7477191042300249, "val_acc": 0.7665260434150696, "val_f1": 0.7580111595500614}, {"epoch": 20, "train_acc": 0.7491705833563727, "val_acc": 0.7633112072944641, "val_f1": 0.7545168009351217}, {"epoch": 21, "train_acc": 0.757257395631739, "val_acc": 0.7584890723228455, "val_f1": 0.7455652886794671}, {"epoch": 22, "train_acc": 0.7575338678462814, "val_acc": 0.7627084851264954, "val_f1": 0.7577186031174741}, {"epoch": 23, "train_acc": 0.7638236107271219, "val_acc": 0.7697408199310303, "val_f1": 0.7628370789873674}, {"epoch": 24, "train_acc": 0.7719104230024882, "val_acc": 0.7725537419319153, "val_f1": 0.7607169945016035}, {"epoch": 25, "train_acc": 0.7692148189106994, "val_acc": 0.7830017805099487, "val_f1": 0.7754720447269184}, {"epoch": 26, "train_acc": 0.7797898811169477, "val_acc": 0.7803897857666016, "val_f1": 0.7719588475061923}, {"epoch": 27, "train_acc": 0.7739839646115565, "val_acc": 0.7811934947967529, "val_f1": 0.7736238271164382}, {"epoch": 28, "train_acc": 0.7800663533314902, "val_acc": 0.7821981310844421, "val_f1": 0.774255951247022}, {"epoch": 29, "train_acc": 0.7842825546032623, "val_acc": 0.7866184711456299, "val_f1": 0.7787381236485833}, {"epoch": 30, "train_acc": 0.7874619850705005, "val_acc": 0.7856138348579407, "val_f1": 0.7780832778094534}, {"epoch": 31, "train_acc": 0.7901575891622892, "val_acc": 0.7838054895401001, "val_f1": 0.7777158895256776}, {"epoch": 32, "train_acc": 0.7888443461432126, "val_acc": 0.7838054895401001, "val_f1": 0.7773937509074103}, {"epoch": 33, "train_acc": 0.7939590821122477, "val_acc": 0.7860156893730164, "val_f1": 0.7792383710210709}, {"epoch": 34, "train_acc": 0.7944429084876969, "val_acc": 0.7828009128570557, "val_f1": 0.7768565341690619}, {"epoch": 35, "train_acc": 0.7974149847940282, "val_acc": 0.7886276841163635, "val_f1": 0.7817264882575274}, {"epoch": 36, "train_acc": 0.7940973182195189, "val_acc": 0.7878239750862122, "val_f1": 0.7808080148442751}, {"epoch": 37, "train_acc": 0.7985208736521979, "val_acc": 0.7884267568588257, "val_f1": 0.782247231676543}, {"epoch": 38, "train_acc": 0.7964473320431297, "val_acc": 0.78802490234375, "val_f1": 0.7804173552721607}, {"epoch": 39, "train_acc": 0.7990738180812829, "val_acc": 0.7876230478286743, "val_f1": 0.7800643531924542}, {"epoch": 40, "train_acc": 0.7958943876140447, "val_acc": 0.7868193984031677, "val_f1": 0.7808126020439444}], "label": "Deeper CNN", "note": "Built from scratch on small grey images, with eight layers of filters.", "val_acc": 0.7884267568588257, "val_f1": 0.782247231676543}, "efficientnet": {"best_epoch": 20, "curve_headline": "Learning stalls after epoch 20", "history": [{"epoch": 1, "train_acc": 0.5030411943599669, "val_acc": 0.5877034068107605, "val_f1": 0.5766623863520743}, {"epoch": 2, "train_acc": 0.5560547414984794, "val_acc": 0.5941330194473267, "val_f1": 0.5926654386967976}, {"epoch": 3, "train_acc": 0.5612385955211501, "val_acc": 0.6098051071166992, "val_f1": 0.6028833114251068}, {"epoch": 4, "train_acc": 0.6179845175559856, "val_acc": 0.6463733315467834, "val_f1": 0.6281821881590496}, {"epoch": 5, "train_acc": 0.6803981199889411, "val_acc": 0.6789230704307556, "val_f1": 0.6737489507770537}, {"epoch": 6, "train_acc": 0.7103953552667956, "val_acc": 0.7144866585731506, "val_f1": 0.6988237469154363}, {"epoch": 7, "train_acc": 0.729817528338402, "val_acc": 0.7150894403457642, "val_f1": 0.6928358911379574}, {"epoch": 8, "train_acc": 0.7488941111418302, "val_acc": 0.731967031955719, "val_f1": 0.7298025808766199}, {"epoch": 9, "train_acc": 0.7682471661598009, "val_acc": 0.7462326884269714, "val_f1": 0.7383778884589297}, {"epoch": 10, "train_acc": 0.7871163948023223, "val_acc": 0.7460317611694336, "val_f1": 0.7388605953195521}, {"epoch": 11, "train_acc": 0.7993502902958253, "val_acc": 0.7438215613365173, "val_f1": 0.7355774592194982}, {"epoch": 12, "train_acc": 0.8155930329001936, "val_acc": 0.7353827357292175, "val_f1": 0.734909600200671}, {"epoch": 13, "train_acc": 0.8310063588609344, "val_acc": 0.7498493194580078, "val_f1": 0.7387223396113922}, {"epoch": 14, "train_acc": 0.8603815316560686, "val_acc": 0.7398030757904053, "val_f1": 0.731727156584332}, {"epoch": 15, "train_acc": 0.8719242466132153, "val_acc": 0.7484428286552429, "val_f1": 0.7412657991738213}, {"epoch": 16, "train_acc": 0.881186065800387, "val_acc": 0.7446252703666687, "val_f1": 0.7339852536375205}, {"epoch": 17, "train_acc": 0.8871302184130495, "val_acc": 0.7506530284881592, "val_f1": 0.7425839766035707}, {"epoch": 18, "train_acc": 0.892521426596627, "val_acc": 0.7472372651100159, "val_f1": 0.7353374569328002}, {"epoch": 19, "train_acc": 0.89625380149295, "val_acc": 0.7353827357292175, "val_f1": 0.7319978316538522}, {"epoch": 20, "train_acc": 0.9078656345037324, "val_acc": 0.7514566779136658, "val_f1": 0.7453020319935996}, {"epoch": 21, "train_acc": 0.9092479955764445, "val_acc": 0.744223415851593, "val_f1": 0.737619980385527}, {"epoch": 22, "train_acc": 0.9186480508708875, "val_acc": 0.7460317611694336, "val_f1": 0.73324798534895}, {"epoch": 23, "train_acc": 0.9188554050317943, "val_acc": 0.7464336156845093, "val_f1": 0.741514478735406}, {"epoch": 24, "train_acc": 0.934476085153442, "val_acc": 0.7514566779136658, "val_f1": 0.7437196972720423}, {"epoch": 25, "train_acc": 0.939798175283384, "val_acc": 0.7476391196250916, "val_f1": 0.7412463651077379}, {"epoch": 26, "train_acc": 0.9434614321260714, "val_acc": 0.7506530284881592, "val_f1": 0.7436937297941938}], "label": "EfficientNet, pretrained", "note": "A newer, smaller network, also first trained on large colour photos.", "val_acc": 0.7514566779136658, "val_f1": 0.7453020319935996}, "simple_cnn": {"best_epoch": 37, "curve_headline": "Best score came at epoch 37 of 40", "history": [{"epoch": 1, "train_acc": 0.39970970417473045, "val_acc": 0.5398834347724915, "val_f1": 0.5323441344671616}, {"epoch": 2, "train_acc": 0.4977882222836605, "val_acc": 0.5780590772628784, "val_f1": 0.5466168048577584}, {"epoch": 3, "train_acc": 0.5340060823887199, "val_acc": 0.5453084111213684, "val_f1": 0.5385162046228062}, {"epoch": 4, "train_acc": 0.5537738457285043, "val_acc": 0.5768535137176514, "val_f1": 0.547304550813744}, {"epoch": 5, "train_acc": 0.5738180812828311, "val_acc": 0.6465742588043213, "val_f1": 0.6269595264659935}, {"epoch": 6, "train_acc": 0.5899225877799281, "val_acc": 0.6323086023330688, "val_f1": 0.612579961636089}, {"epoch": 7, "train_acc": 0.5958667403925906, "val_acc": 0.6447659134864807, "val_f1": 0.6185088650313961}, {"epoch": 8, "train_acc": 0.6114874205142383, "val_acc": 0.670283317565918, "val_f1": 0.6540774205813749}, {"epoch": 9, "train_acc": 0.6183301078241636, "val_acc": 0.6761100888252258, "val_f1": 0.6564774490510774}, {"epoch": 10, "train_acc": 0.6278683992258778, "val_acc": 0.6738999485969543, "val_f1": 0.6581403446632457}, {"epoch": 11, "train_acc": 0.634572850428532, "val_acc": 0.6765119433403015, "val_f1": 0.6644801475174777}, {"epoch": 12, "train_acc": 0.6372684545203207, "val_acc": 0.6879646182060242, "val_f1": 0.67342470774301}, {"epoch": 13, "train_acc": 0.6360243295548798, "val_acc": 0.6879646182060242, "val_f1": 0.6800558485823722}, {"epoch": 14, "train_acc": 0.647843516726569, "val_acc": 0.6879646182060242, "val_f1": 0.6721152284034798}, {"epoch": 15, "train_acc": 0.6512303013547138, "val_acc": 0.6905766725540161, "val_f1": 0.6871126583092354}, {"epoch": 16, "train_acc": 0.6528200165883329, "val_acc": 0.688165545463562, "val_f1": 0.6858018666831119}, {"epoch": 17, "train_acc": 0.654409731821952, "val_acc": 0.6893711090087891, "val_f1": 0.6687268807708987}, {"epoch": 18, "train_acc": 0.6582112247719104, "val_acc": 0.7084589004516602, "val_f1": 0.6957477504357147}, {"epoch": 19, "train_acc": 0.6583494608791817, "val_acc": 0.7068515419960022, "val_f1": 0.6960460663972279}, {"epoch": 20, "train_acc": 0.6672656897981752, "val_acc": 0.6921840310096741, "val_f1": 0.6759716222928984}, {"epoch": 21, "train_acc": 0.6690627591927011, "val_acc": 0.6875627636909485, "val_f1": 0.6701625529081778}, {"epoch": 22, "train_acc": 0.668371578656345, "val_acc": 0.7175005078315735, "val_f1": 0.7064752311743681}, {"epoch": 23, "train_acc": 0.6735554326790157, "val_acc": 0.7012256383895874, "val_f1": 0.696480418451155}, {"epoch": 24, "train_acc": 0.6691318772463367, "val_acc": 0.7170986533164978, "val_f1": 0.7061030774734112}, {"epoch": 25, "train_acc": 0.6792231130771358, "val_acc": 0.7138838768005371, "val_f1": 0.7034230488301786}, {"epoch": 26, "train_acc": 0.6868260989770528, "val_acc": 0.7166967988014221, "val_f1": 0.7088698675205055}, {"epoch": 27, "train_acc": 0.6842687309925353, "val_acc": 0.7185051441192627, "val_f1": 0.7094038667832148}, {"epoch": 28, "train_acc": 0.6884158142106718, "val_acc": 0.6945951581001282, "val_f1": 0.6783501033377453}, {"epoch": 29, "train_acc": 0.6904202377661045, "val_acc": 0.7207152843475342, "val_f1": 0.7091357673187528}, {"epoch": 30, "train_acc": 0.6957423278960464, "val_acc": 0.7329716682434082, "val_f1": 0.72329322176963}, {"epoch": 31, "train_acc": 0.6909040641415538, "val_acc": 0.7231263518333435, "val_f1": 0.7135603771120675}, {"epoch": 32, "train_acc": 0.6908349460879182, "val_acc": 0.7287522554397583, "val_f1": 0.7238746793305435}, {"epoch": 33, "train_acc": 0.6996129388996406, "val_acc": 0.7283504009246826, "val_f1": 0.7180365222562317}, {"epoch": 34, "train_acc": 0.700442355543268, "val_acc": 0.7309624552726746, "val_f1": 0.7202914275281043}, {"epoch": 35, "train_acc": 0.6941526126624274, "val_acc": 0.7273457646369934, "val_f1": 0.7182047400611264}, {"epoch": 36, "train_acc": 0.7012026541332597, "val_acc": 0.7275466918945312, "val_f1": 0.720324148334921}, {"epoch": 37, "train_acc": 0.703068841581421, "val_acc": 0.731967031955719, "val_f1": 0.724108439004532}, {"epoch": 38, "train_acc": 0.7040364943323196, "val_acc": 0.7243319153785706, "val_f1": 0.7131556312315552}, {"epoch": 39, "train_acc": 0.703967376278684, "val_acc": 0.720916211605072, "val_f1": 0.7120189259866897}, {"epoch": 40, "train_acc": 0.7101880011058889, "val_acc": 0.7261402606964111, "val_f1": 0.7180781032185987}], "label": "Simple CNN", "note": "The starting point that every other model has to beat. Two small layers of filters, built from scratch.", "val_acc": 0.731967031955719, "val_f1": 0.724108439004532}, "vgg16": {"best_epoch": 23, "curve_headline": "Learning stalls after epoch 23", "history": [{"epoch": 1, "train_acc": 0.5068426873099253, "val_acc": 0.5710267424583435, "val_f1": 0.5577054405379164}, {"epoch": 2, "train_acc": 0.5648327343102019, "val_acc": 0.6094032526016235, "val_f1": 0.602433565794035}, {"epoch": 3, "train_acc": 0.5795548797345866, "val_acc": 0.6152300834655762, "val_f1": 0.6079795846743894}, {"epoch": 4, "train_acc": 0.6414846557920929, "val_acc": 0.7233272790908813, "val_f1": 0.7134803433868928}, {"epoch": 5, "train_acc": 0.7018247166159801, "val_acc": 0.7064496874809265, "val_f1": 0.7016689887449012}, {"epoch": 6, "train_acc": 0.7259469173348079, "val_acc": 0.7295559644699097, "val_f1": 0.7240040085387328}, {"epoch": 7, "train_acc": 0.7540088471108654, "val_acc": 0.7355836629867554, "val_f1": 0.7327684239637479}, {"epoch": 8, "train_acc": 0.7773707492397014, "val_acc": 0.7452280521392822, "val_f1": 0.7383327539281135}, {"epoch": 9, "train_acc": 0.7974841028476638, "val_acc": 0.731967031955719, "val_f1": 0.7220045884496933}, {"epoch": 10, "train_acc": 0.8097871163948023, "val_acc": 0.7528631687164307, "val_f1": 0.7407052539662285}, {"epoch": 11, "train_acc": 0.8222974841028476, "val_acc": 0.7518585324287415, "val_f1": 0.741837278381738}, {"epoch": 12, "train_acc": 0.8413740669062759, "val_acc": 0.7504521012306213, "val_f1": 0.7421180541152304}, {"epoch": 13, "train_acc": 0.856925628974288, "val_acc": 0.7404058575630188, "val_f1": 0.7372263584081811}, {"epoch": 14, "train_acc": 0.8639065523914846, "val_acc": 0.7540687322616577, "val_f1": 0.7433843712001551}, {"epoch": 15, "train_acc": 0.8789742880840475, "val_acc": 0.7615029215812683, "val_f1": 0.7507666003908751}, {"epoch": 16, "train_acc": 0.8880287531103124, "val_acc": 0.7629094123840332, "val_f1": 0.7555336845658253}, {"epoch": 17, "train_acc": 0.9014376555156207, "val_acc": 0.7578862905502319, "val_f1": 0.748516221654784}, {"epoch": 18, "train_acc": 0.9103538844346143, "val_acc": 0.7606992125511169, "val_f1": 0.7513335808812132}, {"epoch": 19, "train_acc": 0.9153303842963783, "val_acc": 0.7518585324287415, "val_f1": 0.7478226844030992}, {"epoch": 20, "train_acc": 0.9404893558197401, "val_acc": 0.763512134552002, "val_f1": 0.7577773478902434}, {"epoch": 21, "train_acc": 0.945811445949682, "val_acc": 0.756479799747467, "val_f1": 0.751243617786095}, {"epoch": 22, "train_acc": 0.9532761957423279, "val_acc": 0.7572835087776184, "val_f1": 0.7519636093945031}, {"epoch": 23, "train_acc": 0.9529997235277855, "val_acc": 0.7691380381584167, "val_f1": 0.7596128265361551}, {"epoch": 24, "train_acc": 0.9583218136577274, "val_acc": 0.7655214071273804, "val_f1": 0.7559018862360607}, {"epoch": 25, "train_acc": 0.961570362178601, "val_acc": 0.7615029215812683, "val_f1": 0.7536871055296823}, {"epoch": 26, "train_acc": 0.964404202377661, "val_acc": 0.7526622414588928, "val_f1": 0.7472401448385692}, {"epoch": 27, "train_acc": 0.9746336743157312, "val_acc": 0.7566807270050049, "val_f1": 0.7527917648226828}, {"epoch": 28, "train_acc": 0.9743572021011888, "val_acc": 0.7572835087776184, "val_f1": 0.7530379917653117}, {"epoch": 29, "train_acc": 0.9770528061929776, "val_acc": 0.7596945762634277, "val_f1": 0.7533985146139983}], "label": "VGG16, pretrained", "note": "First trained on large colour photos. The grey images are enlarged and copied into three colour channels.", "val_acc": 0.7691380381584167, "val_f1": 0.7596128265361551}}, "ready": true, "test": {"accuracy": 0.84375, "correct": 108, "macro_f1": 0.8425649942043385, "matrix": [[28, 1, 2, 1], [2, 23, 2, 5], [1, 0, 30, 1], [0, 5, 0, 27]], "per_class": {"happy": {"f1": 0.8888888888888888, "precision": 0.9032258064516129, "recall": 0.875}, "neutral": {"f1": 0.8181818181818182, "precision": 0.7941176470588235, "recall": 0.84375}, "sad": {"f1": 0.7540983606557377, "precision": 0.7931034482758621, "recall": 0.71875}, "surprise": {"f1": 0.9090909090909091, "precision": 0.8823529411764706, "recall": 0.9375}}, "total": 128}, "val_not_sure_rate": 0.1908780336380005, "winner": "deeper_cnn"}, "meaning": {"implications": [{"icon": "check", "text": "Happy answers are right 94% of the time and surprise answers are right 86% of the time.", "title": "Happy and surprise are dependable"}, {"icon": "care", "text": "Sad answers are right 81% of the time and neutral answers are right 75% of the time.", "title": "Sad and neutral need care"}, {"icon": "face", "text": "A sad face is not proof that someone is sad. The model only sees one still picture.", "title": "It reads expressions, not feelings"}, {"icon": "four", "text": "Anger, fear and disgust have no answer of their own, so they come back as one of the four or as Not sure.", "title": "It knows four expressions"}], "improvements": [{"icon": "label", "text": "Check the sad and neutral pictures first, because that is where most weak answers are. 7 groups of identical pictures already have labels that disagree.", "title": "Clean up the labels"}, {"icon": "more", "text": "With 128 test pictures, one extra mistake moves accuracy by 0.8 points. 7 pictures are in both validation and test, which may flatter the score.", "title": "Collect a bigger, separate test set"}, {"icon": "time", "text": "Training reached its 40-epoch limit with the best score at epoch 37. A longer run might gain a little more.", "title": "Train the Deeper CNN for longer"}, {"icon": "people", "text": "Results by age, skin tone and gender have not been measured, so nobody knows yet who it works less well for.", "title": "Test it on everyday photos of different people"}], "ready": true, "recommendations": [{"icon": "unsure", "text": "Showing no answer is better than showing a weak guess as if it were certain.", "title": "Keep the Not sure answer"}, {"icon": "you", "text": "These are the answers most likely to be wrong.", "title": "Have a person check sad and neutral"}, {"icon": "safe", "text": "Sorting photos or a demo suits it. A decision about a person does not.", "title": "Use it where a mistake is cheap"}, {"icon": "stop", "text": "These results do not show it can judge any of them, and a wrong answer could harm someone.", "title": "Keep it away from mental health, hiring and discipline"}], "source": "Percentages are from the validation images, counting only the ones it answered at the 60% cut-off.", "title": "Trust happy and surprise, double-check sad and neutral"}, "challenge": {"ready": true, "result": {"total": 50, "title": "I got 44 of 50, the model got 44", "text": "We were both right on 40 and both wrong on 2. I alone was right on 4, the model alone on 4."}}};
+</script>
+<script>
+/* Drawn here, so nothing is downloaded. All use a 24 by 24 grid and the text colour. */
+const ICONS = {
+  results: '<path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/>',
+  models: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>',
+  meaning: '<path d="M9 18h6M10 21.500h4M8.500 15c-2-1.300-3-3.300-3-5.500a6.500 6.500 0 0 1 13 0c0 2.200-1 4.200-3 5.500z"/>',
+  photo: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>',
+  dataset: '<path d="M7 3h14v14H7zM3 7v14h14"/><path d="M8 15l4-5 3 3 2-2 3 4"/>',
+  you: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.500-5 3.500-7 8-7s7.500 2 8 7"/>',
+  model: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  check: '<circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.500l3 3 6-6.500"/>',
+  cross: '<circle cx="12" cy="12" r="9.500"/><path d="M8.500 8.500l7 7M15.500 8.500l-7 7"/>',
+  care: '<path d="M12 3L2 20.500h20zM12 10v5M12 17.900v.1"/>',
+  face: '<circle cx="12" cy="12" r="9.500"/><path d="M8.500 9.500v.1M15.500 9.500v.1M8.500 15.500h7"/>',
+  four: '<rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><rect x="14" y="14" width="7" height="7" rx="1.500"/>',
+  unsure: '<circle cx="12" cy="12" r="9.500"/><path d="M9.200 9.500a2.900 2.900 0 1 1 4.200 2.600c-1 .500-1.400 1-1.400 2M12 17v.1"/>',
+  safe: '<path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM8.500 12l2.500 2.500 4.500-5"/>',
+  stop: '<circle cx="12" cy="12" r="9.500"/><path d="M5.500 5.500l13 13"/>',
+  label: '<path d="M3 3h9l9 9-9 9-9-9zM7.500 7.500v.1"/>',
+  more: '<path d="M7 3h14v14H7zM3 7v14h14M14 7v6M11 10h6"/>',
+  time: '<circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l4 2.500"/>',
+  people: '<circle cx="9" cy="8" r="3.500"/><path d="M2 20c.500-4.500 3-6 7-6s6.500 1.500 7 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.500c2.200.800 3.300 2.600 3.500 5.500"/>',
+};
+const icon = (name, size = 20) => `<svg class="icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+const FACES = {
+  happy: ["M28 32q7 -5 14 0M58 32q7 -5 14 0", "M30 60q20 24 40 0", 3.5],
+  sad: ["M27 34l13 -5M73 34l-13 -5", "M34 72q16 -15 32 0", 3.5],
+  surprise: ["M27 27q8 -8 16 0M57 27q8 -8 16 0", "M50 58a9 11 0 1 0 0.1 0", 5],
+  neutral: ["M28 31h14M58 31h14", "M35 68h30", 3.5],
+  unsure: ["M28 33l13 -2M72 33l-13 -2", "M36 70q14 -5 28 0", 3.5],
+};
+function drawn(name, { size = "", fill = "#fff", brows = true, cls = "", width = 5 } = {}) {
+  const [brow, mouth, eye] = FACES[name];
+  return `<svg viewBox="0 0 100 100" ${size && `width="${size}" height="${size}"`} class="${cls}" fill="none" stroke="#2e1437"
+    stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="${fill}"/>
+    <path d="${brows ? brow : ""}${mouth}"/><g fill="#2e1437"><circle cx="35" cy="45" r="${eye}"/><circle cx="65" cy="45" r="${eye}"/></g></svg>`;
+}
+
+</script>
+<script>
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const pct = (v) => (100 * v).toFixed(1) + "%";
+const count = (n) => n.toLocaleString("en-US");
+const who = (e) => `<span class="who">${drawn(e, { size: 32, fill: "#ffc21f", brows: false, width: 6 })}${cap(e)}</span>`;
+const EMOTIONS = ["happy", "sad", "surprise", "neutral"];
+
+/* The shared copy (emotion/public.py) carries its figures in the page and has no server. */
+const SHARED = typeof SNAPSHOT !== "undefined";
+
+async function api(path, options) {
+  if (SHARED) return SNAPSHOT[path];
+  let response;
+  try {
+    response = await fetch("/api/" + path, options);
+  } catch {
+    throw new Error("The dashboard's server has stopped. Open it again with the launcher.");
+  }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.message || "Something went wrong. Reload the page and try again.");
+  return body;
+}
+const empty = (text) => `<section class="empty"><h1>No results yet</h1><p>${text}</p></section>`;
+
+/* ---------- Results ---------- */
+
+const HEAT = [[0, "f8f3fa"], [.03, "f3eaf6"], [.0625, "ecdff1"], [.156, "dfc8e7"], [.28, "cdabd9"], [.6875, "6d3a80"], [.78, "5d2d70"], [.906, "4a1f5a"], [1, "40184f"]];
+function heat(share) {
+  const i = Math.max(1, HEAT.findIndex(([at]) => share <= at));
+  const [[a, from], [b, to]] = [HEAT[i - 1], HEAT[i]];
+  const mix = [0, 2, 4].map((k) => {
+    const [x, y] = [from, to].map((h) => parseInt(h.slice(k, k + 2), 16));
+    return Math.round(x + (y - x) * (share - a) / (b - a));
+  });
+  return `background:rgb(${mix});color:${share > .45 ? "#fff" : "#2e1437"}`;
+}
+
+async function results(main) {
+  const [r, duel] = await Promise.all([api("results"), api("challenge")]);
+  if (!r.ready) {
+    main.innerHTML = empty("Results appear here once the models have been trained on your dataset.");
+    return;
+  }
+  const t = r.test, totals = t.matrix.map((row) => row.reduce((a, b) => a + b));
+  const same = totals.every((n) => n === totals[0]);
+  const ranked = [...r.classes].sort((a, b) => t.per_class[b].f1 - t.per_class[a].f1);
+  main.innerHTML = `
+  <section class="split">
+    <div class="yellow">
+      <div><h1>${esc(r.headline.title)}</h1><p class="lead">${esc(r.headline.text)}</p></div>
+      <div class="faces">${r.headline.faces.map((f) => drawn(f, { size: 120 })).join("")}</div>
+      <div class="scores">
+        <div><div class="big">${pct(t.accuracy)}</div>Test accuracy, ${count(t.correct)} of ${count(t.total)} correct</div>
+        <div><div class="mid">${t.macro_f1.toFixed(2)}</div>Macro F1</div>
+      </div>
+    </div>
+    <div class="white">
+      <h2>What the model said for each real emotion</h2>
+      <p class="muted">Rows are the true label, columns the prediction. ${same ? `Each row adds up to ${count(totals[0])} test images.` : "Each row adds up to that emotion's test images."}</p>
+      <div class="scroll"><table class="matrix">
+        <thead><tr><th scope="col">True label</th>${r.classes.map((c) => `<th scope="col">${cap(c)}</th>`).join("")}</tr></thead>
+        <tbody>${t.matrix.map((row, i) => `<tr><th scope="row">${who(r.classes[i])}</th>${row.map((n) => `<td style="${heat(totals[i] ? n / totals[i] : 0)}">${count(n)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+    </div>
+  </section>
+  <section class="band pale">
+    <h2>Scores by emotion</h2>
+    <div class="scroll"><table class="list emotion-scores num">
+      <thead><tr><th scope="col">Emotion</th><th scope="col">Recall: real ones it caught</th><th scope="col">Precision: how often it was right</th><th scope="col">F1</th></tr></thead>
+      <tbody>${ranked.map((c) => { const s = t.per_class[c]; return `<tr><th scope="row">${who(c)}</th><td>${pct(s.recall)}</td><td>${pct(s.precision)}</td><td>${s.f1.toFixed(2)}</td></tr>`; }).join("")}</tbody>
+    </table></div>
+  </section>
+  ${duel.ready ? `<section class="band closing"><h2>${icon("you", 32)} ${duel.result ? esc(duel.result.title) : "Can you read a face better than the model?"}</h2>
+    <div><p>${duel.result ? `On the same ${duel.result.total} sad and neutral faces. ${esc(duel.result.text)}` : `Sort ${duel.total} sad and neutral faces yourself, then see how the model did on the same ones.`}</p>
+    ${SHARED ? "" : `<p class="reason"><a href="/challenge">${duel.result ? "See where you differed" : duel.answers.some(Boolean) ? "Carry on with the test" : "Take the test"}</a></p>`}</div></section>` : ""}`;
+}
+
+/* ---------- Model choice ---------- */
+
+async function models(main) {
+  const r = await api("results");
+  if (!r.ready) {
+    main.innerHTML = empty("The model comparison appears here once the models have been trained on your dataset.");
+    return;
+  }
+  const names = Object.keys(r.models).sort((a, b) => r.models[b].val_f1 - r.models[a].val_f1);
+  const best = r.models[r.winner], c = r.confidence, notes = r.confidence_notes;
+  main.innerHTML = `
+  <section class="yellow hero"><h1>${esc(best.label)} scored best on the validation images</h1>
+    <div class="totals num"><div><div class="mid">${pct(best.val_acc)}</div>Validation accuracy</div><div><div class="mid">${best.val_f1.toFixed(2)}</div>Macro F1</div></div></section>
+  <section class="columns">
+    <div>
+      <h2>Models compared</h2>
+      <p class="muted">Accuracy on the validation images. Pick a model for details.</p>
+      <div class="models">${names.map((n) => { const m = r.models[n]; return `<button type="button" data-model="${esc(n)}">
+        <span class="row"><span>${esc(m.label)}</span><b class="num">${pct(m.val_acc)}</b></span>
+        <span class="track"><span class="fill ${n === r.winner ? "top" : ""}" style="width:${100 * m.val_acc}%"></span></span></button>`; }).join("")}</div>
+      <p class="note" aria-live="polite"></p>
+    </div>
+    <div class="curve"></div>
+  </section>
+  ${c ? `<section class="band pale">
+    <div class="cut-head">
+      <div><h2>How often it answers, and how often it is right</h2>
+        <p class="muted">Below the cut-off, the model says “Not sure”. Move the slider to see what changes.</p></div>
+      <div class="cut"><label for="cut">Cut-off <output class="num" id="cut-value"></output></label>
+        <input type="range" id="cut" min="40" max="95" step="5" value="${r.cutoff}">
+        <p class="muted">Only for exploring. ${SHARED ? "The project itself" : "Try a photo"} always uses ${r.cutoff}%.</p></div>
+    </div>
+    <div class="scroll"><table class="list cutoffs num">
+      <thead><tr><th scope="col">When the model leans to</th><th scope="col">It gives an answer</th><th scope="col">Right when it answers</th><th scope="col">Cut-off to be right 85% of the time</th></tr></thead>
+      <tbody id="cut-rows"></tbody>
+    </table></div>
+    <p class="muted" id="cut-note">From ${count(c.images)} validation images. They also helped pick the model, so expect slightly lower figures on new photos.</p>
+  </section>
+  <section class="columns">
+    <div><h2>${esc(notes.title)}</h2><p class="muted">${esc(notes.text)}</p>
+      <div class="scroll"><table class="list num bands"><thead><tr><th scope="col">How sure it was</th><th scope="col">Images</th><th scope="col">Average score</th><th scope="col">Actually right</th></tr></thead>
+        <tbody>${c.bands.map((b) => `<tr><th scope="row">${b.from ? `${b.from}% to ${b.to}%` : `Under ${b.to}%`}</th><td>${count(b.images)}</td><td>${pct(b.confidence)}</td><td>${pct(b.right / b.images)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div><h2>One cut-off or four?</h2><p class="reason">${esc(notes.cutoff_text)}</p></div>
+  </section>` : `<section class="band pale"><h2>No confidence figures yet</h2><p>Run the scoring step in the README again to add them. It will not score the test images a second time.</p></section>`}`;
+  const pick = (name) => {
+    const m = r.models[name];
+    main.querySelectorAll("[data-model]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.model === name));
+    $(".note", main).textContent = `${name === r.winner ? "Highest validation macro F1, so it is the model used across this dashboard. " : ""}Validation macro F1: ${m.val_f1.toFixed(2)}. ${m.note}`;
+    $(".curve", main).innerHTML = `<h2>${esc(m.curve_headline)}</h2><p class="muted">${esc(m.label)}: accuracy by epoch. The epoch ${m.best_epoch} weights are kept.</p>${chart(m)}`;
+  };
+  main.querySelectorAll("[data-model]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.model)));
+  pick(r.winner);
+  if (!c) return;
+  const slider = $("#cut", main);
+  const row = (name, leaned, answered, right, need) => {
+    const share = leaned ? answered / leaned : 0;
+    return `<tr><th scope="row">${name}</th><td><div class="meter"><span class="track"><span class="fill top" style="width:${100 * share}%"></span></span><b>${Math.round(100 * share)}%</b></div></td>
+      <td><b>${answered ? Math.round(100 * right / answered) + "%" : "No answers"}</b></td><td>${need}</td></tr>`;
+  };
+  const move = () => {
+    const at = c.cutoffs.indexOf(Number(slider.value)), sum = [0, 0, 0];
+    const rows = r.classes.map((e) => {
+      const v = c.by_emotion[e], n = [v.leaned, v.answered[at], v.right[at]], need = notes.needed[e];
+      n.forEach((x, i) => { sum[i] += x; });
+      return row(who(e), ...n, need === null ? "Never reaches it" : need === c.cutoffs[0] ? "None needed" : need + "%");
+    });
+    $("#cut-value", main).textContent = slider.value + "%";
+    slider.setAttribute("aria-valuetext", slider.value + "%");
+    $("#cut-rows", main).innerHTML = rows.join("") + row("All four", ...sum, "");
+  };
+  slider.addEventListener("input", move);
+  move();
+}
+
+function chart({ history, best_epoch: best }) {
+  const last = history.length, lowest = Math.min(...history.flatMap((h) => [h.train_acc, h.val_acc]));
+  const floor = Math.min(.8, Math.floor(lowest * 5) / 5);
+  const x = (e) => 40 + (last > 1 ? (e - 1) / (last - 1) : .5) * 486;
+  const y = (v) => 10 + (1 - v) / (1 - floor) * 180;
+  const line = (key, colour) => `<polyline points="${history.map((h) => `${x(h.epoch).toFixed(1)},${y(h[key]).toFixed(1)}`).join(" ")}" fill="none" stroke="${colour}" stroke-width="3"/>`;
+  let grid = "", labels = "";
+  for (let v = floor; v < 1.001; v += .2) {
+    grid += `<path d="M40 ${y(v)}H526"/>`;
+    labels += `<text x="0" y="${y(v) + 5}">${Math.round(v * 100)}%</text>`;
+  }
+  const ticks = [best];
+  for (const e of [1, last, Math.round((1 + last) / 2)]) if (ticks.every((t) => Math.abs(x(t) - x(e)) > 28)) ticks.push(e);
+  labels += ticks.map((e) => `<text x="${x(e)}" y="216" text-anchor="middle">${e}</text>`).join("");
+  const end = history[last - 1], kept = history[best - 1];
+  let a = y(end.train_acc) + 4, b = y(end.val_acc) + 4;
+  if (Math.abs(a - b) < 18) { const mid = (a + b) / 2, up = a <= b ? -9 : 9; a = mid + up; b = mid - up; }
+  const about = `Training accuracy goes from ${pct(history[0].train_acc)} to ${pct(end.train_acc)}. Validation accuracy goes from ${pct(history[0].val_acc)} to ${pct(end.val_acc)}, and is ${pct(kept.val_acc)} at epoch ${best}.`;
+  return `<svg class="chart" viewBox="0 0 606 236" role="img" aria-label="${about}"><g stroke="#e6d9ea">${grid}</g><g fill="#6a5670">${labels}</g>
+    <path d="M${x(best)} 10V190" stroke="#2e1437" stroke-dasharray="4 4"/>${line("train_acc", "#b98bc9")}${line("val_acc", "#2e1437")}
+    <circle cx="${x(best)}" cy="${y(kept.val_acc)}" r="6" fill="#ffc21f" stroke="#2e1437" stroke-width="3"/>
+    <g font-weight="600" fill="#2e1437"><text x="534" y="${a}">Training</text><text x="534" y="${b}">Validation</text></g></svg>`;
+}
+
+/* ---------- What it means ---------- */
+
+async function meaning(main) {
+  const m = await api("meaning");
+  if (!m.ready) {
+    main.innerHTML = empty("This page is written from the results, so it appears once the models have been trained and scored.");
+    return;
+  }
+  const part = (title, items, cls) => `<section class="band points ${cls}"><h2>${title}</h2><dl>${items.map((i) => `<div class="point"><span class="badge">${icon(i.icon, 24)}</span><dt>${esc(i.title)}</dt><dd>${esc(i.text)}</dd></div>`).join("")}</dl></section>`;
+  main.innerHTML = `<section class="yellow hero"><div><h1>${esc(m.title)}</h1><p class="lead">${esc(m.source)}</p></div></section>
+    ${part("Implications", m.implications, "")}${part("Recommendations", m.recommendations, "pale")}${part("Improvements", m.improvements, "")}`;
+}
+
+/* ---------- Try a photo ---------- */
+
+async function photo(main) {
+  const [state, r] = await Promise.all([api("faces"), api("results")]);
+  if (!state.ready) {
+    main.innerHTML = empty("You can try a photo here once the models have been trained.");
+    return;
+  }
+  const rate = r.val_not_sure_rate;
+  main.innerHTML = `
+  <section class="split">
+    <div class="yellow stage">
+      <div class="portrait" id="stage"></div>
+      <div class="picker">
+        <div class="row"><span>Test faces to try</span><label><input type="checkbox" id="hide"> Hide dataset faces</label></div>
+        <div class="thumbs"></div>
+      </div>
+    </div>
+    <div class="white answer">
+      <div aria-live="polite"><h1 id="verdict"></h1><p class="why" id="why"></p></div>
+      <div class="sure"><h2>How sure the model is</h2>${EMOTIONS.map((e) => `<div data-bar="${e}">${who(e)}<span class="track"><span class="fill"></span></span><b class="num"></b></div>`).join("")}</div>
+      <div class="upload"><label for="file">${icon("photo", 24)} Use your own photo</label>
+        <input id="file" type="file" accept="image/png,image/jpeg">
+        <p class="muted">One face, looking at the camera, as a JPG or PNG. The photo is checked in memory and never saved.</p></div>
+      <p class="muted">The model reads an expression, not what someone feels. Do not use it to judge mental health, honesty or mood.
+        It answered “Not sure” for ${pct(rate)} of the validation images.</p>
+    </div>
+  </section>`;
+  const thumbs = $(".thumbs", main), hide = $("#hide", main), file = $("#file", main);
+  let turn = 0, showing = null; // showing: null, "own", or a dataset face's number
+
+  function show(verdict, why, scores, picture) {
+    $("#verdict", main).textContent = verdict;
+    $("#why", main).textContent = why;
+    const top = scores && Math.max(...Object.values(scores));
+    for (const e of EMOTIONS) {
+      const bar = $(`[data-bar=${e}]`, main), v = scores ? scores[e] : 0;
+      $(".fill", bar).style.width = 100 * v + "%";
+      $(".fill", bar).classList.toggle("top", Boolean(scores) && v === top);
+      // 59.7% must not read as 60% next to "Not sure".
+      $("b", bar).textContent = !scores ? "–" : v < .6 && Math.round(100 * v) === 60 ? Math.floor(1000 * v) / 10 + "%" : Math.round(100 * v) + "%";
+    }
+    $("#stage", main).innerHTML = picture
+      ? `<img class="portrait" src="data:image/png;base64,${picture}" alt="The face crop the model saw">` : drawn("happy", { cls: "portrait", width: 4 });
+    thumbs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === showing));
+  }
+  function reset() {
+    turn++;
+    showing = null;
+    show("Pick a face", hide.checked ? "Choose your own photo to see what the model says." : "Choose a test face or your own photo to see what the model says.");
+  }
+  async function classify(source, path, body) {
+    const mine = ++turn;
+    showing = source;
+    show("Looking…", "");
+    try {
+      const a = await api(path, { method: "POST", body });
+      if (mine === turn) show(a.verdict, a.why, a.scores, a.crop_png);
+    } catch (e) {
+      if (mine === turn) show("No answer", e.message);
+    }
+  }
+  function drawThumbs() {
+    const real = !hide.checked && state.faces.length;
+    thumbs.innerHTML = real
+      ? state.faces.map((f, i) => `<button type="button" data-face="${i}" aria-label="Test face ${i + 1}, labelled ${esc(f.emotion)}"><img src="/api/faces/${i}" alt=""></button>`).join("")
+      : Object.keys(FACES).map((f) => `<div>${drawn(f)}</div>`).join("");
+    thumbs.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      file.value = "";
+      classify(Number(b.dataset.face), `faces/${b.dataset.face}/predict`);
+    }));
+  }
+  hide.checked = localStorage.getItem("hideFaces") === "yes";
+  hide.addEventListener("change", () => {
+    localStorage.setItem("hideFaces", hide.checked ? "yes" : "no");
+    drawThumbs();
+    if (showing !== "own") reset();
+  });
+  file.addEventListener("change", () => {
+    if (!file.files.length) return;
+    if (file.files[0].size > 10 * 1024 * 1024) {
+      turn++;
+      showing = "own";
+      show("No answer", "That photo is too big. Choose one under 10 MB and 60 megapixels.");
+    } else classify("own", "predict", file.files[0]);
+  });
+  drawThumbs();
+  reset();
+}
+
+/* ---------- Dataset ---------- */
+
+async function dataset(main) {
+  const d = await api("dataset");
+  if (!d.ready) {
+    main.innerHTML = empty("Counts and checks appear here once your dataset has been loaded.");
+    return;
+  }
+  const splits = ["train", "validation", "test"], order = ["happy", "sad", "neutral", "surprise"];
+  const total = Object.fromEntries(splits.map((s) => [s, Object.values(d.counts[s]).reduce((a, b) => a + b)]));
+  const step = 100 / total.test;
+  main.innerHTML = `
+  <section class="yellow hero"><h1>${esc(d.headline)}</h1>
+    <div class="totals num">${splits.map((s) => `<div><div class="mid">${count(total[s])}</div>${cap(s)}</div>`).join("")}</div></section>
+  <section class="columns">
+    <div class="folders">
+      <div class="head"><h2>Images per emotion</h2><div class="tabs" role="group" aria-label="Folder">${splits.map((s) => `<button type="button" data-split="${s}">${cap(s)}</button>`).join("")}</div></div>
+      <div class="folders" id="counts"></div>
+      <p class="muted" id="split-note"></p>
+    </div>
+    <div class="checks">
+      <h2>Checks before training</h2>
+      <table class="list"><thead><tr><th scope="col" style="width:66%">Check</th><th scope="col">Result</th></tr></thead>
+        <tbody>${d.checks.map((c) => `<tr><th scope="row">${esc(c.check)}</th><td>${c.ok ? esc(c.result) : `<span class="flag">${esc(c.result)}</span>`}</td></tr>`).join("")}</tbody></table>
+      ${d.left_out ? `<p class="muted">${count(d.left_out)} training ${d.left_out === 1 ? "file was" : "files were"} left out: unreadable, or the same photo as a validation or test picture.</p>` : ""}
+      ${d.shared.length ? `<details><summary>See the matches</summary><ul>${d.shared.map((g) => `<li>${g.map(esc).join(" and ")}</li>`).join("")}</ul></details>` : ""}
+      <p><a href="/review">Check 100 labels yourself</a></p>
+    </div>
+  </section>
+  <section class="band pale closing">
+    <h2>${total.test < 1000 ? "A small test folder makes close results hard to call" : "The test folder is used once, at the end"}</h2>
+    <p>With ${count(total.test)} test images, one extra mistake moves accuracy by ${step < .1 ? "less than 0.1" : step.toFixed(1)} points. The model is chosen on validation scores, and the test images are used once at the end.</p>
+  </section>`;
+  const pick = (s) => {
+    main.querySelectorAll("[data-split]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.split === s));
+    const most = Math.max(...Object.values(d.counts[s]), 1);
+    $("#counts", main).innerHTML = order.map((e) => `<div class="count">${drawn(e, { size: 56, fill: "#ffc21f", brows: false })}<span>${cap(e)}</span><span class="fill top" style="width:${100 * d.counts[s][e] / most}%"></span><b class="num">${count(d.counts[s][e])}</b></div>`).join("");
+    $("#split-note", main).textContent = d.notes[s];
+  };
+  main.querySelectorAll("[data-split]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.split)));
+  pick("train");
+}
+
+/* ---------- Tabs ---------- */
+
+const TABS = { results, models, meaning, photo, dataset };
+document.querySelectorAll("nav a").forEach((a) => a.insertAdjacentHTML("afterbegin", icon(a.hash.slice(1))));
+async function route() {
+  const wanted = location.hash.slice(1), name = wanted in TABS && $("#tab-" + wanted) ? wanted : "results";
+  document.querySelectorAll("nav a").forEach((a) => a.hash === "#" + name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  for (const tab in TABS) if ($("#tab-" + tab)) $("#tab-" + tab).hidden = tab !== name;
+  const main = $("#tab-" + name);
+  document.title = $("nav [aria-current]").textContent + " · Facial emotion recognition";
+  if (main.childElementCount) return;
+  try {
+    await TABS[name](main);
+  } catch (e) {
+    main.innerHTML = `<section class="empty"><h1>This tab could not load</h1><p>${esc(e.message)}</p></section>`;
+  }
+}
+addEventListener("hashchange", () => { scrollTo(0, 0); route(); });
+route();
+
+</script>
+</body>
+</html>
