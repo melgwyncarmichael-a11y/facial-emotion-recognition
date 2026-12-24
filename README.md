@@ -58,6 +58,6 @@ Then open http://localhost:8530. The dashboard answers only your own computer, a
 
 Run the tests with `.venv/bin/pytest -n 3`. They make their own small pictures, so they need no dataset.
 
-## Credits
+## Licence and credits
 
-Figtree font (SIL Open Font License) and the YuNet face detector (MIT). Their licences are in `web/fonts` and `emotion/assets`.
+The code is under the [MIT licence](LICENSE). Two parts made by others keep their own licences: the Figtree font (SIL Open Font License) and the YuNet face detector (MIT). Those are in `web/fonts` and `emotion/assets`.
